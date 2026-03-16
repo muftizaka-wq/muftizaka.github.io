@@ -1,188 +1,499 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Zaka Systems</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zrek Systems | Future Digital Infrastructure</title>
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --primary: #6366f1;
+            --primary-glow: #818cf8;
+            --secondary: #ec4899;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --font-main: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
 
-<style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Arial, Helvetica, sans-serif;
-}
+        html {
+            scroll-behavior: smooth;
+        }
 
-body{
-background:#0f172a;
-color:white;
-line-height:1.6;
-}
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: var(--font-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
 
-header{
-display:flex;
-justify-content:space-between;
-align-items:center;
-padding:20px 10%;
-background:#020617;
-position:sticky;
-top:0;
-}
+        /* --- BACKGROUND GRADIENTS --- */
+        .bg-glow {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, rgba(15, 23, 42, 0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        .glow-1 { top: -200px; left: -200px; }
+        .glow-2 { bottom: -200px; right: -200px; background: radial-gradient(circle, rgba(236, 72, 153, 0.15) 0%, rgba(15, 23, 42, 0) 70%); }
 
-.logo{
-font-size:22px;
-font-weight:bold;
-color:#38bdf8;
-}
+        /* --- TYPOGRAPHY --- */
+        h1, h2, h3 {
+            font-weight: 700;
+            line-height: 1.2;
+        }
 
-nav a{
-color:white;
-text-decoration:none;
-margin-left:20px;
-font-size:14px;
-opacity:0.8;
-}
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary-glow), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
 
-nav a:hover{
-opacity:1;
-}
+        /* --- UTILITIES --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
 
-.hero{
-height:80vh;
-display:flex;
-flex-direction:column;
-justify-content:center;
-align-items:center;
-text-align:center;
-padding:0 20px;
-background:linear-gradient(135deg,#0f172a,#1e293b);
-}
+        .btn {
+            display: inline-block;
+            padding: 12px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
 
-.hero h1{
-font-size:48px;
-margin-bottom:20px;
-}
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+        }
 
-.hero p{
-font-size:18px;
-max-width:600px;
-opacity:0.8;
-}
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.6);
+        }
 
-.btn{
-margin-top:30px;
-padding:12px 25px;
-background:#38bdf8;
-color:black;
-text-decoration:none;
-font-weight:bold;
-border-radius:6px;
-}
+        /* --- NAVBAR --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 0;
+            z-index: 1000;
+            backdrop-filter: blur(12px);
+            background: rgba(15, 23, 42, 0.7);
+            border-bottom: 1px solid var(--glass-border);
+        }
 
-.features{
-padding:80px 10%;
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-gap:40px;
-}
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
 
-.feature{
-background:#1e293b;
-padding:30px;
-border-radius:10px;
-}
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: white;
+            text-decoration: none;
+        }
 
-.feature h3{
-margin-bottom:10px;
-color:#38bdf8;
-}
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
 
-.about{
-padding:80px 10%;
-text-align:center;
-background:#020617;
-}
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
 
-.about h2{
-margin-bottom:20px;
-}
+        .nav-links a:hover {
+            color: var(--primary-glow);
+        }
 
-footer{
-padding:30px;
-text-align:center;
-background:#020617;
-font-size:14px;
-opacity:0.7;
-}
+        /* --- HERO SECTION --- */
+        #hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 80px;
+        }
 
-</style>
+        .hero-content {
+            max-width: 800px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease forwards;
+        }
 
+        .hero-title {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            letter-spacing: -2px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* --- GLASSMORPHISM CARDS --- */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 30px;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(99, 102, 241, 0.3);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* --- FEATURES SECTION --- */
+        #features {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            display: inline-block;
+            padding: 15px;
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 12px;
+            color: var(--primary-glow);
+        }
+
+        .feature-card h3 {
+            margin-bottom: 10px;
+            font-size: 1.25rem;
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* --- STATS SECTION --- */
+        #stats {
+            padding: 80px 0;
+            background: linear-gradient(to right, rgba(30, 41, 59, 0.5), rgba(15, 23, 42, 0.5));
+            border-top: 1px solid var(--glass-border);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .stats-grid {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 40px;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 3.5rem;
+            color: var(--primary-glow);
+            margin-bottom: 5px;
+        }
+
+        .stat-item p {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* --- ABOUT SECTION --- */
+        #about {
+            padding: 100px 0;
+        }
+
+        .about-content {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        /* --- CTA SECTION --- */
+        #cta {
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .cta-box {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(236, 72, 153, 0.1));
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 60px 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .cta-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 40px 0;
+            border-top: 1px solid var(--glass-border);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.5rem; }
+            .nav-links { display: none; } /* Simplified for single file demo */
+            .stats-grid { flex-direction: column; gap: 30px; }
+            .nav-content { justify-content: center; }
+        }
+    </style>
 </head>
-
 <body>
 
-<header>
+    <!-- Background Elements -->
+    <div class="bg-glow glow-1"></div>
+    <div class="bg-glow glow-2"></div>
 
-<div class="logo">Zrek Systems</div>
+    <!-- Navigation -->
+    <nav>
+        <div class="container nav-content">
+            <a href="#" class="logo">Zrek Systems</a>
+            <ul class="nav-links">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
 
-<nav>
-<a href="#">Home</a>
-<a href="#">Features</a>
-<a href="#">About</a>
-<a href="#">Contact</a>
-</nav>
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="container hero-content">
+            <h1 class="hero-title">Build Digital Systems for the <span class="gradient-text">Future</span></h1>
+            <p class="hero-subtitle">Leveraging AI, automation, and next-gen digital infrastructure to redefine how we interact with technology.</p>
+            <a href="#features" class="btn btn-primary">Explore the Lab</a>
+        </div>
+    </section>
 
-</header>
+    <!-- Features Section -->
+    <section id="features">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2 class="section-title">Core Capabilities</h2>
+                <p style="color: var(--text-muted);">Advanced modules designed for scalability.</p>
+            </div>
+            
+            <div class="features-grid">
+                <!-- Card 1 -->
+                <div class="glass-card feature-card reveal">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"></path><path d="M8.5 8.5v.01"></path><path d="M16 15.5v.01"></path><path d="M12 12v.01"></path></svg>
+                    </div>
+                    <h3>AI Content Engine</h3>
+                    <p>Generative models fine-tuned for enterprise-grade content creation and semantic analysis.</p>
+                </div>
 
-<section class="hero">
+                <!-- Card 2 -->
+                <div class="glass-card feature-card reveal">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                    </div>
+                    <h3>Market Intelligence</h3>
+                    <p>Real-time data aggregation pipelines that predict market trends with 98% accuracy.</p>
+                </div>
 
-<h1>Digital Systems Built for the Future</h1>
+                <!-- Card 3 -->
+                <div class="glass-card feature-card reveal">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                    </div>
+                    <h3>Automation Systems</h3>
+                    <p>Self-healing infrastructure scripts that manage deployment, scaling, and recovery autonomously.</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
-<p>
-Zrek Systems is an experimental lab exploring AI, digital markets,
-and automation infrastructure for the next generation internet.
-</p>
+    <!-- Statistics Section -->
+    <section id="stats">
+        <div class="container stats-grid">
+            <div class="stat-item reveal">
+                <h3 data-target="10">0</h3>
+                <p>Experiments</p>
+            </div>
+            <div class="stat-item reveal">
+                <h3 data-target="5">0</h3>
+                <p>Live Systems</p>
+            </div>
+            <div class="stat-item reveal">
+                <h3 data-target="1">0</h3>
+                <p>Vision</p>
+            </div>
+        </div>
+    </section>
 
-<a class="btn" href="#">Explore Project</a>
+    <!-- About Section -->
+    <section id="about">
+        <div class="container about-content reveal">
+            <h2 class="section-title">Who We Are</h2>
+            <p>Zrek Systems is more than a company; we are a digital experimentation lab.</p>
+            <p>Founded on the belief that software should be alive, we build systems that learn, adapt, and evolve. Our mission is to bridge the gap between theoretical AI research and practical, deployable infrastructure.</p>
+        </div>
+    </section>
 
-</section>
+    <!-- CTA Section -->
+    <section id="contact">
+        <div class="container">
+            <div class="cta-box reveal">
+                <h2 class="cta-title">Ready to join the experiment?</h2>
+                <p style="color: var(--text-muted); margin-bottom: 30px;">Access our beta tools and shape the future of digital systems.</p>
+                <a href="#" class="btn btn-primary">Get Early Access</a>
+            </div>
+        </div>
+    </section>
 
-<section class="features">
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Zrek Systems. All rights reserved.</p>
+        </div>
+    </footer>
 
-<div class="feature">
-<h3>AI Content Engine</h3>
-<p>Automated content systems designed to scale digital presence across platforms.</p>
-</div>
+    <!-- JavaScript -->
+    <script>
+        // --- Intersection Observer for Scroll Animations ---
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
 
-<div class="feature">
-<h3>Market Intelligence</h3>
-<p>Tools for analyzing digital markets, trends, and economic signals.</p>
-</div>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    
+                    // Trigger number counter if it's a stat item
+                    if (entry.target.classList.contains('stat-item')) {
+                        const counter = entry.target.querySelector('h3');
+                        const target = +counter.getAttribute('data-target');
+                        const duration = 2000; // 2 seconds
+                        const increment = target / (duration / 16); // 60fps
+                        
+                        let current = 0;
+                        const updateCounter = () => {
+                            current += increment;
+                            if (current < target) {
+                                counter.innerText = Math.ceil(current) + "+";
+                                requestAnimationFrame(updateCounter);
+                            } else {
+                                counter.innerText = target + "+";
+                            }
+                        };
+                        updateCounter();
+                    }
+                    
+                    // Stop observing once animated
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
 
-<div class="feature">
-<h3>Automation Systems</h3>
-<p>Infrastructure that connects content, traffic, and monetization.</p>
-</div>
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
 
-</section>
-
-<section class="about">
-
-<h2>About Zrek Systems</h2>
-
-<p>
-A small digital lab experimenting with new models of value creation
-in the internet economy.
-</p>
-
-</section>
-
-<footer>
-
-<p>© 2026 Zrek Systems — Experimental Digital Lab</p>
-
-</footer>
-
+        // --- Smooth Scroll for Anchor Links (Fallback/Enhancement) ---
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
 </body>
 </html>
+```
